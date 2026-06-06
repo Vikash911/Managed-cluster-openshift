@@ -1,0 +1,7 @@
+apiVersion: v1
+kind: Namespace
+metadata:
+  name: managed-cluster-dev
+  labels:
+    cluster: managed-cluster-dev
+    env: dev

@@ -1,0 +1,33 @@
+# -------------------------------------------------------
+# KlusterletAddonConfig
+# Managed cluster par kaunse agents chalenge
+# -------------------------------------------------------
+apiVersion: agent.open-cluster-management.io/v1
+kind: KlusterletAddonConfig
+metadata:
+  name: managed-cluster-dev
+  namespace: managed-cluster-dev
+spec:
+  # Application lifecycle management
+  applicationManager:
+    enabled: true
+
+  # Certificate policy controller
+  certPolicyController:
+    enabled: true
+
+  # IAM policy controller
+  iamPolicyController:
+    enabled: true
+
+  # RHACM policy controller
+  policyController:
+    enabled: true
+
+  # Search (cluster resource indexing)
+  searchCollector:
+    enabled: true
+
+  # Cluster proxy addon
+  clusterProxy:
+    enabled: true

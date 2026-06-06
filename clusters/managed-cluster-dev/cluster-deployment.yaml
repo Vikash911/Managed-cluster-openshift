@@ -1,0 +1,49 @@
+# -------------------------------------------------------
+# ClusterDeployment — Yahi Hive ko bolta hai cluster banao
+# AWS IPI method use karta hai
+# -------------------------------------------------------
+apiVersion: hive.openshift.io/v1
+kind: ClusterDeployment
+metadata:
+  name: managed-cluster-dev
+  namespace: managed-cluster-dev
+  labels:
+    cloud: aws
+    env: dev
+  annotations:
+    argocd.argoproj.io/sync-wave: "2"
+spec:
+  baseDomain: dev.devopscraft.in          # <-- APNA DOMAIN
+  clusterName: managed-cluster-dev
+  installed: false
+
+  platform:
+    aws:
+      credentialsSecretRef:
+        name: aws-creds-dev               # Secret alag se apply karo (Git mein mat daalo)
+      region: ap-south-1                  # <-- APNA REGION
+
+  provisioning:
+    installConfigSecretRef:
+      name: managed-cluster-dev-install-config
+    imageSetRef:
+      name: ocp-4-16-latest
+    sshPrivateKeySecretRef:
+      name: managed-cluster-dev-ssh-key   # Secret alag se apply karo
+    # Log Level control
+    logLevel: debug
+
+  pullSecretRef:
+    name: managed-cluster-dev-pull-secret # Secret alag se apply karo
+
+  # Cluster Hub ke saath link hoga via ManagedCluster
+  clusterMetadata:
+    adminKubeconfigSecretRef:
+      name: managed-cluster-dev-admin-kubeconfig
+    adminPasswordSecretRef:
+      name: managed-cluster-dev-admin-password
+    clusterID: ""
+    infraID: ""
+
+  # Auto-install ke baad cluster Hub mein join ho jaye
+  powerState: Running
